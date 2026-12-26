@@ -182,6 +182,16 @@ static void camera() {
     for(auto p:c.output) assert(!p);
     std::fill_n(c.frame.begin(),320*192,235);c.convert();
     for(auto p:c.output) assert(p && p!=65535);
+    // Four different luma levels distinguish a half-turn from either mirror.
+    const int top=(c.srcH-c.height)/2*c.srcW;
+    const int bottom=top+(c.height-1)*c.srcW;
+    c.frame[top]=16; c.frame[top+c.width-1]=80;
+    c.frame[bottom]=160; c.frame[bottom+c.width-1]=235;
+    c.convert();
+    assert(c.output.back()==0);
+    assert(c.output.front()>c.output[c.width-1]);
+    assert(c.output[c.width-1]>c.output[c.output.size()-c.width]);
+    assert(c.output[c.output.size()-c.width]>0);
     int fds[2];assert(pipe2(fds,O_NONBLOCK)==0);
     c.fd=fds[0];c.last=now();
     assert(write(fds[1],c.frame.data(),200)==200);

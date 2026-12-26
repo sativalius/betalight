@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $adb = Join-Path $root 'build\adb-local\platform-tools\adb.exe'
 if (-not (Test-Path -LiteralPath $adb)) { $adb = (Get-Command adb.exe).Source }
-$package = Join-Path $root 'dist\betalight_0.2.0_arm64.deb'
+$package = Join-Path $root 'dist\betalight_0.2.1_arm64.deb'
 $digest = (Get-FileHash -LiteralPath $package -Algorithm SHA256).Hash.ToLowerInvariant()
 
 function Invoke-CardputerAdb {

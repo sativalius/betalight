@@ -61,10 +61,12 @@ struct Camera {
         // Use the central 320 x 170 crop and darken it for legible overlays.
         auto clamp=[](int x){return std::clamp(x>>8,0,255)*7/10;};
         for(int y=0;y<height;y++) for(int x=0;x<width;x++) {
-            int sx=x*srcW/width,sy=11+y*170/height;
+            int sx=x,sy=(srcH-height)/2+y;
             int uv=srcW*srcH+sy/2*(srcW/2)+sx/2;
             int l=298*(frame[sy*srcW+sx]-16),u=frame[uv]-128,v=frame[uv+srcW*srcH/4]-128;
-            output[y*width+x]=((clamp(l+409*v)>>3)<<11)|
+            // The CardputerZero sensor is mounted upside down. Rotate the
+            // camera layer before the OSD is composited in screen coordinates.
+            output[(height-1-y)*width+(width-1-x)]=((clamp(l+409*v)>>3)<<11)|
                  ((clamp(l-100*u-208*v)>>2)<<5)|(clamp(l+516*u)>>3);
         }
         ready=true;

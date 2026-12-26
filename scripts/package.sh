@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-version=0.2.0
+version=0.2.1
 mkdir -p dist
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
