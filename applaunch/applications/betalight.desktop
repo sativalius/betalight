@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Betalight
+Exec=bin/betalight
+Terminal=false
+Icon=share/images/betalight.png
+Type=Application

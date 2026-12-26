@@ -1,0 +1,5 @@
+/build/
+/dist/
+/screenshots/receiver.png
+*.ppm
+__pycache__/
