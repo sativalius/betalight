@@ -22,4 +22,4 @@ Use the 3D view to check orientation or preview your OSD over the local camera. 
 
 ## Status
 
-Submission approved by the author. Package and asset checks passed. First release requires maintainer review.
+Submitted on 2026-12-26 at 20:33 UTC in [CardputerZero/packages #1993](https://github.com/CardputerZero/packages/pull/1993). [Package validation](https://github.com/CardputerZero/packages/actions/runs/52004868060) passed. The [device demo](https://github.com/CardputerZero/packages/pull/1993#issuecomment-8102663944) is available for maintainer review.
